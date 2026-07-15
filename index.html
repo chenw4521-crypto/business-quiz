@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>找到你的商業世界入口</title>
+  <style>
+    :root {
+      --cream: #FAF8F2;
+      --paper: #FFFFFF;
+      --milk: #EFE5D3;
+      --olive: #8A9775;
+      --olive-dark: #3F4A35;
+      --gold: #C9A86A;
+      --caramel: #B97A3A;
+      --orange: #E7A96B;
+      --coffee: #4A3828;
+      --taupe: #6B5A48;
+      --line: rgba(107, 90, 72, .18);
+      --shadow: 0 18px 42px rgba(74, 56, 40, .12);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--coffee);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(201, 168, 106, .18), transparent 28%),
+        linear-gradient(180deg, var(--cream), #F7F3EA 72%, #EFE5D3);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input { font: inherit; }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      position: relative;
+      width: min(100%, 480px);
+      min-height: 100vh;
+      padding: 22px 18px 28px;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      min-height: calc(100vh - 50px);
+      animation: rise .24s ease;
+    }
+
+    .screen.active { display: block; }
+    .screen.cover.active { display: flex; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cover {
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      padding-bottom: 6px;
+    }
+
+    .eyebrow {
+      color: var(--olive-dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      margin-top: 14px;
+      color: var(--olive-dark);
+      font-size: 34px;
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .title-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: .8em;
+      line-height: 1.25;
+    }
+
+    .lead {
+      margin-top: 14px;
+      color: var(--taupe);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-art {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      margin: 16px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-art img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .chip, .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid rgba(138,151,117,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      color: var(--olive-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      background: var(--olive);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(63,74,53,.22);
+      transition: transform .18s ease, filter .18s ease, background .18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:hover { filter: brightness(.97); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--olive-dark);
+      border: 1px solid rgba(63,74,53,.28);
+      box-shadow: none;
+    }
+
+    .btn.caramel {
+      background: var(--caramel);
+      box-shadow: 0 12px 26px rgba(185,122,58,.22);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      box-shadow: none;
+    }
+
+    .panel {
+      padding: 22px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.66);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2, .major-page h2 {
+      color: var(--olive-dark);
+      font-size: 27px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .panel-subtitle {
+      margin-top: 6px;
+      color: var(--olive-dark);
+      font-size: 21.6px;
+      line-height: 1.35;
+      font-weight: 850;
+    }
+
+    .rule {
+      height: 1px;
+      margin: 18px 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .notice-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .notice {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: var(--taupe);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,106,.65);
+      position: relative;
+      background: rgba(239,229,211,.65);
+    }
+
+    .icon.path::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      left: 7px;
+      top: 7px;
+      border: 2px solid var(--caramel);
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(45deg);
+    }
+
+    .quiz-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      padding: 2px 0 16px;
+      background: linear-gradient(180deg, var(--cream) 70%, rgba(250,248,242,0));
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      color: var(--olive-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .progress {
+      height: 8px;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: rgba(239,229,211,.95);
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--olive), var(--gold));
+      transition: width .2s ease;
+    }
+
+    .question-card {
+      padding: 20px 16px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.76);
+      box-shadow: var(--shadow);
+    }
+
+    .question-card h2 {
+      color: var(--coffee);
+      font-size: 23px;
+      line-height: 1.42;
+      font-weight: 900;
+    }
+
+    .hint {
+      margin-top: 10px;
+      color: var(--taupe);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .options.three-level {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .option {
+      width: 100%;
+      min-height: 58px;
+      text-align: left;
+      border: 1px solid rgba(107,90,72,.18);
+      border-radius: var(--radius);
+      padding: 13px 13px;
+      background: rgba(250,248,242,.74);
+      color: var(--coffee);
+      line-height: 1.55;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .three-level .option {
+      min-height: 82px;
+      text-align: center;
+      padding: 12px 8px;
+      display: grid;
+      place-items: center;
+      gap: 5px;
+      font-weight: 850;
+    }
+
+    .choice-icon {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .choice-label {
+      display: block;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .choice-icon.triangle {
+      font-size: 36px;
+    }
+
+    .option:hover { border-color: rgba(138,151,117,.55); }
+    .option.selected {
+      border-color: var(--olive);
+      background: var(--milk);
+      box-shadow: inset 0 0 0 1px rgba(138,151,117,.32);
+    }
+
+    .option .rank {
+      display: inline-flex;
+      margin-right: 7px;
+      margin-bottom: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--caramel);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .scale button {
+      min-height: 42px;
+      border: 1px solid rgba(107,90,72,.2);
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      color: var(--coffee);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .scale button.selected {
+      border-color: var(--olive);
+      background: var(--olive);
+      color: #fff;
+    }
+
+    .scale-labels {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--taupe);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .spectrum {
+      margin-top: 24px;
+    }
+
+    .spectrum-value {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--olive);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 950;
+      box-shadow: 0 10px 22px rgba(63,74,53,.18);
+    }
+
+    .spectrum input[type="range"] {
+      width: 100%;
+      accent-color: var(--olive);
+      cursor: pointer;
+    }
+
+    .spectrum input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--olive), var(--gold));
+    }
+
+    .spectrum input[type="range"]::-webkit-slider-thumb {
+      width: 28px;
+      height: 28px;
+      margin-top: -9px;
+      border-radius: 50%;
+      border: 4px solid var(--cream);
+      background: var(--caramel);
+      box-shadow: 0 6px 16px rgba(74,56,40,.2);
+      appearance: none;
+    }
+
+    .spectrum input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--olive), var(--gold));
+    }
+
+    .spectrum input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 4px solid var(--cream);
+      background: var(--caramel);
+      box-shadow: 0 6px 16px rgba(74,56,40,.2);
+    }
+
+    .spectrum-ends {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+      color: var(--taupe);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .spectrum-ends span:last-child {
+      text-align: right;
+    }
+
+    .spectrum-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 8px;
+      color: var(--olive-dark);
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .spectrum-points span:last-child {
+      text-align: right;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-card {
+      --role-main: var(--olive);
+      --role-accent: var(--gold);
+      --role-bg: var(--cream);
+      position: relative;
+      padding: 24px 18px;
+      border: 1px solid rgba(107,90,72,.18);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.42)),
+        var(--role-bg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .result-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 9%, rgba(231,169,107,.24), transparent 24%);
+    }
+
+    .result-card > * { position: relative; }
+
+    .result-kicker {
+      color: var(--role-main);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .result-title {
+      margin-top: 8px;
+      color: var(--role-main);
+      font-size: 38px;
+      line-height: 1.1;
+      font-weight: 950;
+    }
+
+    .result-desc {
+      margin-top: 14px;
+      color: var(--coffee);
+      font-size: 16px;
+      line-height: 1.75;
+      font-weight: 650;
+    }
+
+    .result-image {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.5);
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(74,56,40,.1);
+    }
+
+    .tie-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--role-accent);
+      background: rgba(255,255,255,.55);
+      color: var(--taupe);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 20px;
+    }
+
+    .section h3 {
+      color: var(--role-main);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .bullets {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--taupe);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--role-accent);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      border: 1px solid transparent;
+      cursor: pointer;
+      border-color: transparent;
+      background: var(--role-main);
+      color: #fff;
+    }
+
+    .pill.soft {
+      background: rgba(255,255,255,.62);
+      color: var(--coffee);
+      border-color: rgba(107,90,72,.15);
+    }
+
+    .pill:hover {
+      filter: brightness(.98);
+      transform: translateY(-1px);
+    }
+
+    .learning {
+      margin-top: 10px;
+      color: var(--taupe);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .reminder {
+      margin-top: 20px;
+      color: var(--taupe);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .major-page {
+      padding-bottom: 18px;
+    }
+
+    .loading-panel {
+      min-height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .loading-card {
+      padding: 28px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .loader-map {
+      position: relative;
+      width: 176px;
+      height: 92px;
+      margin: 0 auto 22px;
+    }
+
+    .loader-map::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 46px;
+      border-top: 3px dashed var(--gold);
+      border-radius: 50%;
+    }
+
+    .loader-node {
+      position: absolute;
+      top: 37px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--milk);
+      border: 4px solid var(--olive);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .loader-node:nth-child(1) { left: 10px; animation-delay: 0s; }
+    .loader-node:nth-child(2) { left: 78px; animation-delay: .2s; border-color: var(--caramel); }
+    .loader-node:nth-child(3) { right: 10px; animation-delay: .4s; border-color: var(--orange); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: .78; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    .loading-card h2 {
+      color: var(--olive-dark);
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 950;
+    }
+
+    .loading-text {
+      min-height: 32px;
+      margin-top: 14px;
+      color: var(--taupe);
+      font-size: 16px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .major-detail {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .major-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 12px 26px rgba(74,56,40,.08);
+    }
+
+    .major-card h3 {
+      color: var(--olive-dark);
+      font-size: 22px;
+      font-weight: 950;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--milk);
+      color: var(--olive-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .major-section {
+      margin-top: 14px;
+    }
+
+    .major-section strong {
+      display: block;
+      color: var(--caramel);
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .major-section p {
+      color: var(--taupe);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .job-tags span {
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(185,122,58,.18);
+      color: var(--coffee);
+      background: rgba(250,248,242,.78);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .copy-prompt {
+      position: relative;
+      padding: 16px;
+      padding-right: 66px;
+      border: 1px solid rgba(201,168,106,.34);
+      border-radius: var(--radius);
+      background: rgba(239,229,211,.58);
+    }
+
+    .copy-prompt p {
+      color: var(--taupe);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .copy-icon-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 42px;
+      height: 42px;
+      min-height: 42px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .copy-icon-btn svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .copy-status {
+      min-height: 20px;
+      margin-top: 8px;
+      color: var(--olive-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 760px) {
+      .phone {
+        width: min(100%, 520px);
+        padding-top: 34px;
+      }
+      .major-detail { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="phone">
+      <section id="cover" class="screen cover active">
+        <div>
+          <div class="eyebrow">BUSINESS EXPLORATION MAP</div>
+          <h1>找到你的商業世界入口：<span class="title-sub">認識你的商管財經探索方向</span></h1>
+        </div>
+        <div class="hero-art">
+          <img src="assets/cover/business-world-entry.png" alt="找到你的商業世界入口主視覺">
+        </div>
+        <button class="btn caramel" data-go="intro">開始探索</button>
+      </section>
+
+      <section id="intro" class="screen">
+        <div class="panel">
+          <div class="eyebrow">BEFORE STARTING</div>
+          <h2>財金科系探索地圖</h2>
+          <p class="panel-subtitle">認識你的商管財經探索方向</p>
+          <p class="lead">這裡有一個小小的測驗，是為了協助來參加財金營的你，增加對於財金相關科系的認識。小測驗的目標不是為了替你決定未來科系或出路，只是為了協助你探索可能比較有興趣的方向。根據你的選擇，最後會得出一個測驗結果，你可以根據測驗結果，開始進行一些探索，也許是查詢資料、也許是訪問身邊的師長老師學長姊，或是問問你的AI下一步該怎麼做也可以！</p>
+          <div class="meta">
+            <span class="chip">13 題</span>
+            <span class="chip">約 10 分鐘</span>
+            <span class="chip">認識 8 個科系</span>
+          </div>
+          <div class="rule"></div>
+          <div class="notice-list">
+            <div class="notice"><span class="icon path"></span><span>請依照直覺選擇，不需要猜哪個答案比較好。</span></div>
+            <div class="notice"><span class="icon path"></span><span>每一題都可以回上一題修改。</span></div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="startQuiz">開始作答</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="screen">
+        <div class="quiz-head">
+          <div class="progress-text">
+            <span id="questionCount">第 1 / 13 題</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress"><span id="progressBar"></span></div>
+        </div>
+        <div class="question-card">
+          <h2 id="questionTitle"></h2>
+          <p id="questionHint" class="hint"></p>
+          <div id="answerArea"></div>
+        </div>
+        <div class="nav-row">
+          <button class="btn secondary" id="prevBtn">上一題</button>
+          <button class="btn" id="nextBtn">下一題</button>
+        </div>
+      </section>
+
+      <section id="result" class="screen">
+        <div id="resultCard" class="result-card"></div>
+        <div class="actions">
+          <button class="btn secondary" id="restartFromResult">重新測驗</button>
+        </div>
+      </section>
+
+      <section id="loading" class="screen">
+        <div class="loading-panel">
+          <div class="loading-card">
+            <div class="loader-map" aria-hidden="true">
+              <span class="loader-node"></span>
+              <span class="loader-node"></span>
+              <span class="loader-node"></span>
+            </div>
+            <h2>正在打開你的商業世界入口</h2>
+            <p id="loadingText" class="loading-text">正在整理你的選擇</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="majors" class="screen major-page">
+        <div class="eyebrow">MAJOR GUIDE</div>
+        <h2 id="majorPageTitle">科系介紹</h2>
+        <div id="majorDetail" class="major-detail"></div>
+        <div class="actions">
+          <button class="btn secondary" data-go="result">回到結果頁</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const roles = {
+      investmentAnalyst: "投資分析家",
+      financialDetective: "財報偵探",
+      economicObserver: "經濟觀察員",
+      businessStrategist: "商業策略家",
+      dataDecoder: "數據解碼師"
+    };
+
+    const questions = [
+      { type: "single-choice", title: "如果你要研究一家公司，你第一個想知道的是？", options: [
+        ["這家公司所在的產業未來會不會成長", "economicObserver"],
+        ["有沒有資料可以預測它未來的表現", "dataDecoder"],
+        ["這家公司的財報有沒有透露重要線索", "financialDetective"],
+        ["這家公司怎麼打敗競爭對手", "businessStrategist"],
+        ["這家公司值不值得投資", "investmentAnalyst"]
+      ]},
+      { type: "single-choice", title: "如果你在營隊小組裡負責一項任務，你最想選哪個？", options: [
+        ["規劃公司的下一步成長策略", "businessStrategist"],
+        ["檢查收入、成本、獲利是否合理", "financialDetective"],
+        ["整理資料，做成圖表和分析模型", "dataDecoder"],
+        ["判斷公司未來有沒有潛力", "investmentAnalyst"],
+        ["分析市場趨勢和經濟環境", "economicObserver"],
+      ]},
+      { type: "single-choice", title: "如果這些課都開在大學，你最想先點進哪一堂？", options: [
+        ["一家公司的崛起：拆解品牌、策略與經營決策", "businessStrategist"],
+        ["物價為什麼又上漲？看懂市場、價格與經濟變化", "economicObserver"],
+        ["股票會說話？看懂投資、股價與金融市場", "investmentAnalyst"],
+        ["Data裡藏著答案：用圖表和數據找出商業線索", "dataDecoder"],
+        ["財報現場123：從數字裡找出公司真相", "financialDetective"]
+      ]},
+      { type: "single-choice", title: "如果要解決公司的一個商業問題，你最想研究哪一種？", options: [
+        ["這些資料能不能告訴我們下一步該怎麼做？", "dataDecoder"],
+        ["這個產品要怎麼做，才會有更多人喜歡？", "businessStrategist"],
+        ["這家公司說自己賺錢，是真的嗎？", "financialDetective"],
+        ["這筆錢要放在哪裡，才比較有機會賺更多？", "investmentAnalyst"],
+        ["為什麼最近東西變貴、景氣變差或市場變熱？", "economicObserver"],
+      ]},
+      { type: "single-choice", title: "未來如果在企業工作，你比較想擔任哪種角色？", options: [
+        ["研究產業、政策與市場變化的人", "economicObserver"],
+        ["建立資料系統、輔助決策的人", "dataDecoder"],
+        ["規劃公司方向、品牌與營運的人", "businessStrategist"],
+        ["確認公司財務資訊正確的人", "financialDetective"],
+        ["幫公司做投資與資金決策的人", "investmentAnalyst"]
+      ]},
+      { type: "single-choice", title: "你看到一則新聞：「某公司股價大漲」，你最想知道什麼？", options: [
+        ["財報裡有沒有支持股價上漲的證據？", "financialDetective"],
+        ["公司做了什麼策略讓市場看好？", "businessStrategist"],
+        ["是不是整個產業或景氣正在變好？", "economicObserver"],
+        ["從歷史資料看，這種漲幅常不常見？", "dataDecoder"],
+        ["是因為獲利變好，還是市場炒作？", "investmentAnalyst"]
+      ]},
+      { type: "single-choice", title: "做了什麼事情你會最有成就感？", options: [
+        ["想出一個讓公司變強的策略", "businessStrategist"],
+        ["用資料證明一個原本只是直覺的想法", "dataDecoder"],
+        ["從複雜報表中找出關鍵問題", "financialDetective"],
+        ["看懂社會或市場現象背後的原因", "economicObserver"],
+        ["做出一個出色的投資判斷", "investmentAnalyst"]
+      ]},
+      { type: "single-choice", title: "如果要你做一份簡報，你最想簡報哪個主題？", options: [
+        ["預測產業未來：三年的機會與風險盤點", "economicObserver"],
+        ["翻開財報，看見公司真正的經營狀況", "financialDetective"],
+        ["如果你是執行長，下一步會帶公司往哪裡成長？", "businessStrategist"],
+        ["公司讓投資人願意掏錢的三個關鍵理由", "investmentAnalyst"],
+        ["用數據和圖表，一眼看懂市場正在發生什麼事", "dataDecoder"]
+      ]},
+      { type: "single-choice", title: "如果你可以自由選一個主題深入研究，你會選哪一個？", options: [
+        ["品牌、產品和公司怎麼成功", "businessStrategist"],
+        ["物價、景氣、匯率和產業變化", "economicObserver"],
+        ["資料、圖表和預測未來趨勢", "dataDecoder"],
+        ["公司到底有沒有真的賺錢", "financialDetective"],
+        ["股票、投資、錢怎麼變多", "investmentAnalyst"]
+      ]},
+      { type: "single-choice", title: "如果你有一天的時間探索一個商業主題，你最想做哪一件事？", options: [
+        ["查新聞和資料，整理最近市場或產業發生了什麼變化", "economicObserver"],
+        ["把一堆資料整理成圖表，找出最重要的發現", "dataDecoder"],
+        ["看一份公司的財務資料，找出它賺錢或虧錢的原因", "financialDetective"],
+        ["想像自己是某一間公司的老闆，設計公司下一步要怎麼做", "businessStrategist"],
+        ["研究一家公司，判斷它未來有沒有成長機會", "investmentAnalyst"]
+      ]},
+      { type: "three-level", title: "我喜歡花時間看數字、圖表和資料，找出背後的規律。", options: [
+        { label: "很像我", scores: { dataDecoder: 2, investmentAnalyst: 1 } },
+        { label: "有一點像我", scores: { dataDecoder: 1 } },
+        { label: "不太像我", scores: {} }
+      ]},
+      { type: "three-level", title: "我喜歡把複雜的事情整理成清楚、有邏輯的說明。", options: [
+        { label: "很像我", scores: { financialDetective: 1, businessStrategist: 1, economicObserver: 1 } },
+        { label: "有一點像我", scores: { financialDetective: .5, businessStrategist: .5, economicObserver: .5 } },
+        { label: "不太像我", scores: {} }
+      ]},
+      { type: "three-level", title: "比起只看一家公司，我也會想知道整個市場、產業或國家的變化。", options: [
+        { label: "很像我", scores: { economicObserver: 2 } },
+        { label: "有一點像我", scores: { economicObserver: 1 } },
+        { label: "不太像我", scores: {} }
+      ]}
+    ];
+
+    const results = {
+      investmentAnalyst: {
+        name: "投資分析家", main: "#B97A3A", accent: "#C9A86A", bg: "#FAF8F2",
+        image: "assets/results/investmentAnalyst.png",
+        desc: "你可能對「金錢如何流動、公司值不值得投資、風險和報酬如何判斷」特別有感。",
+        curiosity: ["一間公司值不值得投資？", "股票、利率、匯率為什麼會變動？", "風險和報酬要怎麼平衡？", "錢要怎麼被有效分配？"],
+        strong: ["財務金融", "風險管理與保險", "經濟"],
+        soft: ["統計", "企業管理"],
+        learning: "你會接觸金融市場、投資、公司理財、風險管理、經濟與統計，學習如何用數字和模型做出財務決策。"
+      },
+      financialDetective: {
+        name: "財報偵探", main: "#4A3828", accent: "#EFE5D3", bg: "#FAF8F2",
+        image: "assets/results/financialDetective.png",
+        desc: "你可能對「企業數字、財務報表、制度規則與真實狀況」特別有感。",
+        curiosity: ["一間公司真的有賺錢嗎？", "財報數字背後代表什麼？", "公司收入、成本、負債是怎麼被記錄的？", "企業資訊要怎麼被檢查和管理？"],
+        strong: ["會計", "財務金融", "風險管理與保險"],
+        soft: ["企業管理", "資訊管理"],
+        learning: "你會接觸會計、審計、財務報表分析、公司治理與風險控管，學習如何把企業活動轉換成可以被理解和判斷的資訊。"
+      },
+      economicObserver: {
+        name: "經濟觀察員", main: "#8A9775", accent: "#C9A86A", bg: "#FAF8F2",
+        image: "assets/results/economicObserver.png",
+        desc: "你可能對「市場、產業、政策、國家經濟與國際變化」特別有感。",
+        curiosity: ["為什麼物價會上漲？", "利率和匯率如何影響生活？", "產業為什麼會成長或衰退？", "國際局勢如何影響企業？"],
+        strong: ["經濟", "國際企業", "財務金融"],
+        soft: ["統計", "企業管理"],
+        learning: "你會接觸個體經濟、總體經濟、國際貿易、產業分析、金融市場與資料分析，學習從大環境理解商業世界。"
+      },
+      businessStrategist: {
+        name: "商業策略家", main: "#6F7C58", accent: "#E7A96B", bg: "#EFE5D3",
+        image: "assets/results/businessStrategist.png",
+        desc: "你可能對「公司如何經營、競爭、成長、推出產品與管理資源」特別有感。",
+        curiosity: ["公司要怎麼打敗競爭對手？", "一個產品為什麼會成功？", "企業要怎麼制定成長策略？", "品牌、通路、資源要如何安排？"],
+        strong: ["企業管理", "國際企業", "資訊管理"],
+        soft: ["財務金融", "經濟"],
+        learning: "你會接觸管理學、行銷、策略、組織、營運、國際市場與商業模式，學習如何整合不同資源解決企業問題。"
+      },
+      dataDecoder: {
+        name: "數據解碼師", main: "#6B5A48", accent: "#E7A96B", bg: "#FAF8F2",
+        image: "assets/results/dataDecoder.png",
+        desc: "你可能對「資料、圖表、模型、系統、預測與工具」特別有感。",
+        curiosity: ["如何用資料找出趨勢？", "如何預測市場或消費者行為？", "公司可以怎麼用系統提升效率？", "數據背後藏著什麼商業線索？"],
+        strong: ["統計", "資訊管理", "財務金融"],
+        soft: ["風險管理與保險", "經濟"],
+        learning: "你會接觸統計、資料分析、程式設計、資訊系統、資料庫與商業決策，學習如何把資料變成有用的判斷。"
+      }
+    };
+
+    const majors = [
+      ["財務金融", ["投資", "金融市場", "公司理財"], "學習金錢如何在企業、個人與金融市場中流動，包含投資、公司理財、金融商品、風險與報酬。", "適合對投資、企業價值、金融市場、數字分析有興趣，也願意學習數學、統計和財務分析的人。", "銀行、證券、投資分析、企業財務、金融科技、風險管理"],
+      ["會計", ["財報", "審計", "企業數字"], "學習企業如何記錄、整理、檢查與呈現財務資訊，包含會計、審計、稅務與財報分析。", "適合細心、有邏輯、重視準確性，願意處理細節和制度規則的人。", "會計師、審計、稅務、企業財會、內部控制、財務分析"],
+      ["經濟", ["市場", "價格", "景氣"], "學習市場、價格、選擇、資源分配、國家經濟、國際貿易與政策影響。", "適合喜歡思考「為什麼」、關心市場和社會變化，也能接受模型、圖表與數學的人。", "產業分析、金融研究、政策研究、商業分析、資料分析、顧問"],
+      ["企業管理", ["策略", "組織", "經營"], "學習企業如何經營，包含管理、行銷、人力資源、財務、策略、組織與營運。", "適合喜歡解決商業問題、做企劃、討論策略、整合資源和團隊合作的人。", "企劃、行銷、專案管理、人資、營運管理、顧問、創業"],
+      ["國際企業", ["國際市場", "國貿", "跨文化"], "學習企業如何進入國際市場，包含國際貿易、跨國經營、全球市場、匯率、文化與策略。", "適合對國際市場、跨文化溝通、外語、全球品牌和商業策略有興趣的人。", "國際業務、國貿、跨國企業、品牌管理、海外市場開發、供應鏈管理"],
+      ["風險管理與保險", ["風險", "保險", "精算"], "學習如何辨識、衡量與管理風險，包含保險、金融風險、企業風險、精算與風險決策。", "適合對不確定性、風險、數字分析、金融與制度設計有興趣的人。", "保險業、風險管理、精算、金融機構、企業風控、理賠與核保"],
+      ["統計", ["資料", "模型", "預測"], "學習如何蒐集、分析與解讀資料，包含機率、統計模型、資料分析、預測與研究方法。", "適合喜歡數字、邏輯、圖表、資料分析，也能接受數學和程式工具的人。", "資料分析師、市場研究、金融分析、風險分析、研究助理、數據相關工作"],
+      ["資訊管理", ["科技", "系統", "商業流程"], "學習如何用資訊系統和科技解決企業問題，包含程式設計、資料庫、系統分析、商業流程與數位轉型。", "適合對科技、商業、系統、資料和流程改善有興趣的人。", "系統分析師、產品經理、資料分析、資訊專案管理、企業數位轉型、軟體相關工作"]
+    ];
+
+    let current = 0;
+    let answers = Array(questions.length).fill(null);
+    let latestResult = null;
+    let loadingTimer = null;
+    let loadingTextTimer = null;
+
+    const $ = (selector) => document.querySelector(selector);
+    const screens = document.querySelectorAll(".screen");
+
+    function show(id) {
+      screens.forEach((screen) => screen.classList.toggle("active", screen.id === id));
+      window.scrollTo(0, 0);
+    }
+
+    function renderQuiz() {
+      const q = questions[current];
+      const answer = answers[current];
+      $("#questionCount").textContent = `第 ${current + 1} / ${questions.length} 題`;
+      const percent = Math.round((current / questions.length) * 100);
+      $("#progressPercent").textContent = `${percent}%`;
+      $("#progressBar").style.width = `${((current + 1) / questions.length) * 100}%`;
+      $("#questionTitle").textContent = q.title;
+      $("#questionHint").textContent = q.hint || "";
+      $("#answerArea").innerHTML = "";
+
+      if (q.type === "single-choice") renderSingle(q, answer);
+      if (q.type === "three-level") renderThreeLevel(q, answer);
+
+      $("#prevBtn").disabled = current === 0;
+      $("#nextBtn").textContent = current === questions.length - 1 ? "查看結果" : "下一題";
+      $("#nextBtn").disabled = !isAnswered(q, answers[current]);
+    }
+
+    function optionButton(text, selected, onClick, rank) {
+      const button = document.createElement("button");
+      button.className = `option${selected ? " selected" : ""}`;
+      button.type = "button";
+      button.innerHTML = `${rank ? `<span class="rank">第 ${rank} 名</span><br>` : ""}${text}`;
+      button.addEventListener("click", onClick);
+      return button;
+    }
+
+    function renderSingle(q, answer) {
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+      q.options.forEach(([label, role], index) => {
+        wrap.appendChild(optionButton(label, answer === index, () => {
+          answers[current] = index;
+          if (current < questions.length - 1) {
+            current++;
+            renderQuiz();
+            return;
+          }
+          renderQuiz();
+        }));
+      });
+      $("#answerArea").appendChild(wrap);
+    }
+
+    function renderThreeLevel(q, answer) {
+      const wrap = document.createElement("div");
+      wrap.className = "options three-level";
+      const displayOrder = [
+        { optionIndex: 2, icon: "❌" },
+        { optionIndex: 1, icon: "🔺", label: "有點像我", iconClass: "triangle" },
+        { optionIndex: 0, icon: "⭕" }
+      ];
+      displayOrder.forEach(({ optionIndex, icon, label, iconClass }) => {
+        const option = q.options[optionIndex];
+        wrap.appendChild(optionButton(`<span class="choice-icon${iconClass ? ` ${iconClass}` : ""}">${icon}</span><span class="choice-label">${label || option.label}</span>`, answer === optionIndex, () => {
+          answers[current] = optionIndex;
+          if (current < questions.length - 1) {
+            current++;
+            renderQuiz();
+            return;
+          }
+          renderQuiz();
+        }));
+      });
+      $("#answerArea").appendChild(wrap);
+    }
+
+    function renderRanking(q, answer) {
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+      q.options.forEach(([label], index) => {
+        const rank = answer.indexOf(index) + 1;
+        wrap.appendChild(optionButton(label, rank > 0, () => {
+          const currentRanks = answers[current] ? [...answers[current]] : [];
+          const existing = currentRanks.indexOf(index);
+          if (existing >= 0) currentRanks.splice(existing, 1);
+          else if (currentRanks.length < 3) currentRanks.push(index);
+          answers[current] = currentRanks;
+          renderQuiz();
+        }, rank || null));
+      });
+      $("#answerArea").appendChild(wrap);
+    }
+
+    function renderScale(q, answer) {
+      const wrap = document.createElement("div");
+      const value = answer ?? 5;
+      const leftText = q.left.replace(/^0 分：/, "");
+      const rightText = q.right.replace(/^10 分：/, "");
+      wrap.className = "spectrum";
+      wrap.innerHTML = `
+        <div class="spectrum-value" id="scaleValue">${value}</div>
+        <div class="spectrum-points">
+          <span>0 分</span>
+          <span>10 分</span>
+        </div>
+        <input id="scaleRange" type="range" min="0" max="10" step="1" value="${value}" aria-label="${q.title}">
+        <div class="spectrum-ends">
+          <span>${leftText}</span>
+          <span>${rightText}</span>
+        </div>
+      `;
+      const range = wrap.querySelector("#scaleRange");
+      const valueLabel = wrap.querySelector("#scaleValue");
+      range.addEventListener("input", () => {
+        valueLabel.textContent = range.value;
+      });
+      range.addEventListener("change", () => {
+        answers[current] = Number(range.value);
+        renderQuiz();
+      });
+      $("#answerArea").appendChild(wrap);
+    }
+
+    function isAnswered(q, answer) {
+      return answer !== null && answer !== undefined;
+    }
+
+    function addScores(scores, entries, multiplier = 1) {
+      Object.entries(entries).forEach(([role, value]) => {
+        scores[role] += value * multiplier;
+      });
+    }
+
+    function calculate() {
+      const scores = Object.fromEntries(Object.keys(roles).map((role) => [role, 0]));
+      questions.forEach((q, index) => {
+        const answer = answers[index];
+        if (q.type === "single-choice") scores[q.options[answer][1]] += 2;
+        if (q.type === "three-level") addScores(scores, q.options[answer].scores);
+      });
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topScore = sorted[0][1];
+      const topRoles = sorted.filter(([, score]) => score === topScore).map(([role]) => role);
+      const second = sorted.find(([role, score]) => role !== topRoles[0] && score < topScore);
+      return { scores, primary: topRoles[0], tie: topRoles[1], second: second && second[0] };
+    }
+
+    function renderResult() {
+      latestResult = calculate();
+      const data = results[latestResult.primary];
+      const card = $("#resultCard");
+      card.style.setProperty("--role-main", data.main);
+      card.style.setProperty("--role-accent", data.accent);
+      card.style.setProperty("--role-bg", data.bg);
+      card.innerHTML = `
+        <div class="result-kicker">你的商管財經探索角色是</div>
+        <h2 class="result-title">${data.name}</h2>
+        <img class="result-image" src="${data.image}" alt="${data.name}角色插圖">
+        <p class="result-desc">${data.desc}</p>
+        ${latestResult.tie ? `<div class="tie-note">你也有一點接近：${roles[latestResult.tie]}</div>` : ""}
+        ${latestResult.second ? `<div class="tie-note">你的次要探索方向：${roles[latestResult.second]}</div>` : ""}
+        <div class="section">
+          <h3>你可能會好奇</h3>
+          <ul class="bullets">${data.curiosity.map((item) => `<li>${item}</li>`).join("")}</ul>
+        </div>
+        <div class="section">
+          <h3>建議先認識的科系</h3>
+          <div class="pill-row">${data.strong.map((item) => `<button class="pill" type="button" data-major="${item}">${item}</button>`).join("")}</div>
+          <div class="pill-row">${data.soft.map((item) => `<button class="pill soft" type="button" data-major="${item}">${item}</button>`).join("")}</div>
+        </div>
+        <div class="section">
+          <h3>這些科系在學什麼</h3>
+          <p class="learning">${data.learning}</p>
+        </div>
+      `;
+      show("result");
+    }
+
+    function showLoadingThenResult() {
+      const messages = ["正在整理你的選擇", "正在比對探索方向", "正在生成你的角色卡"];
+      let index = 0;
+      clearTimeout(loadingTimer);
+      clearInterval(loadingTextTimer);
+      $("#loadingText").textContent = messages[index];
+      show("loading");
+
+      loadingTextTimer = setInterval(() => {
+        index = (index + 1) % messages.length;
+        $("#loadingText").textContent = messages[index];
+      }, 1000);
+
+      const delay = 2000 + Math.random() * 1000;
+      loadingTimer = setTimeout(() => {
+        clearInterval(loadingTextTimer);
+        loadingTextTimer = null;
+        loadingTimer = null;
+        renderResult();
+      }, delay);
+    }
+
+    function findMajor(name) {
+      return majors.find(([majorName]) => majorName === name) || majors[0];
+    }
+
+    function renderMajor(name) {
+      const selected = findMajor(name);
+      const [majorName, tags, learn, fit, jobs] = selected;
+      const promptText = `請用高中生聽得懂的方式介紹「${majorName}科系」：這個科系在學什麼、適合什麼樣的人、未來可以做什麼、常見誤解是什麼？並告訴我可以做哪 1 件小事，確認自己有沒有興趣？`;
+      $("#majorPageTitle").textContent = "科系介紹";
+      $("#majorDetail").innerHTML = `
+        <article class="major-card">
+          <h3>${majorName}</h3>
+          <div class="tag-row">${tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
+          <div class="major-section"><strong>這個科系在學什麼？</strong><p>${learn}</p></div>
+          <div class="major-section"><strong>適合什麼樣的人？</strong><p>${fit}</p></div>
+          <div class="major-section"><strong>未來可以做什麼？</strong><div class="job-tags">${jobs.split("、").map((job) => `<span>${job}</span>`).join("")}</div></div>
+        </article>
+        <div class="copy-prompt">
+          <p>${promptText}</p>
+          <button class="btn copy-icon-btn" type="button" data-copy-major="${majorName}" aria-label="複製文字">
+            ${copyIconSvg()}
+          </button>
+          <div id="copyStatus" class="copy-status" aria-live="polite"></div>
+        </div>
+      `;
+      show("majors");
+    }
+
+    function copyIconSvg() {
+      return `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+          <rect x="4" y="4" width="11" height="11" rx="2"></rect>
+        </svg>
+      `;
+    }
+
+    function checkIconSvg() {
+      return `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      `;
+    }
+
+    async function copyMajorPrompt(majorName) {
+      const text = `請用高中生聽得懂的方式介紹「${majorName}科系」：這個科系在學什麼、適合什麼樣的人、未來可以做什麼、常見誤解是什麼？並告訴我可以做哪 1 件小事，確認自己有沒有興趣？`;
+      const status = $("#copyStatus");
+      const button = document.querySelector("[data-copy-major]");
+      try {
+        await navigator.clipboard.writeText(text);
+        if (button) {
+          button.innerHTML = checkIconSvg();
+          button.setAttribute("aria-label", "已複製");
+        }
+        if (status) status.textContent = "";
+      } catch (error) {
+        if (status) status.textContent = "無法自動複製，請手動選取文字。";
+      }
+    }
+
+    function restart() {
+      current = 0;
+      answers = Array(questions.length).fill(null);
+      latestResult = null;
+      renderQuiz();
+      show("cover");
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-go]");
+      if (target) show(target.dataset.go);
+
+      const majorTarget = event.target.closest("[data-major]");
+      if (majorTarget) renderMajor(majorTarget.dataset.major);
+
+      const copyTarget = event.target.closest("[data-copy-major]");
+      if (copyTarget) copyMajorPrompt(copyTarget.dataset.copyMajor);
+    });
+
+    $("#startQuiz").addEventListener("click", () => {
+      current = 0;
+      renderQuiz();
+      show("quiz");
+    });
+
+    $("#prevBtn").addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderQuiz();
+      }
+    });
+
+    $("#nextBtn").addEventListener("click", () => {
+      if (!isAnswered(questions[current], answers[current])) return;
+      if (current === questions.length - 1) showLoadingThenResult();
+      else {
+        current++;
+        renderQuiz();
+      }
+    });
+
+    $("#restartFromResult").addEventListener("click", restart);
+  </script>
+</body>
+</html>
